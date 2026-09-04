@@ -1,21 +1,30 @@
-# Repo Kanban
+# Simply Kanban
+[![Simply Kanban](https://img.shields.io/badge/Visit_Now-Simply_Kanban-f59e0b?style=for-the-badge)](https://gragongit.github.io/Simply-Kanban/)
 
-A lightweight Kanban board for **a single GitHub repository**. It reads and
-writes the issues of that repo directly – no separate data model, no
-synchronization, no backend. A card's status is a GitHub label
-(`status:todo`, `status:in-progress`, `status:review`, `status:done`).
+<img width="2507" height="1216" alt="image" src="https://github.com/user-attachments/assets/2dac38dd-0e22-4057-8dc5-2c663f4f0e77" />
+
+
+A lightweight Kanban board for GitHub repositories. It reads and
+writes the issues of that repo directly meaning no separate data model, no
+synchronization, no backend.
+
+**Your data stays with you!**
 
 ## How it works
 
 - **Columns = labels.** Each column corresponds to a `status:*` label. Moving
   a card changes the issue's label via the API. Issues without a status label
   automatically land in "To Do".
-- **No backend.** The app runs entirely in the browser (Nuxt in SPA mode) and
+- **No backend.** The app runs entirely in the browser (Nuxt without SSR) and
   talks directly to the GitHub REST API via [Octokit](https://github.com/octokit/rest.js).
 - **Auth via Personal Access Token.** No OAuth server needed. The token is
   stored only locally in the browser (`localStorage`).
 - **Order within a column is not saved** – GitHub issues have no native
   sorting field. Only the column (the status) is persisted.
+
+<img width="427" height="475" alt="image" src="https://github.com/user-attachments/assets/fbe6f13d-2acd-40f0-9a30-49403bd8fb86" />
+
+
 
 ## Creating a Personal Access Token
 
@@ -27,57 +36,20 @@ synchronization, no backend. A card's status is a GitHub label
 
 The token doesn't need any further permissions.
 
-## Deployment to GitHub Pages
+## Connecting a Repository
 
-The project includes a ready-made workflow (`.github/workflows/deploy.yml`):
+Open [Simply Kanban](https://gragongit.github.io/Simply-Kanban/) and add your repository by entering your username, repository name and the PAT as described above.
 
-1. Repo settings → **Pages** → set Source to **GitHub Actions**
-2. Push the code to the `main` branch
-3. The workflow builds the app (`nuxt generate`) and publishes it automatically
+<img width="430" height="420" alt="image" src="https://github.com/user-attachments/assets/253f87eb-43ff-4685-a60e-588aa4523ab9" />
 
-The `baseURL` is automatically set in the workflow to `/<repo-name>/`, matching
-a GitHub project page (`https://<user>.github.io/<repo-name>/`). If you're
-using a user/org page instead (`https://<user>.github.io`), change the line
+## The GitHub API is slow
 
-```yaml
-NUXT_APP_BASE_URL: /${{ github.event.repository.name }}/
-```
+Changes in on the Kanban Board do apply.
+However, due to the GitHub API being slow these changes may not be visible immediately.
+It usually only takes a couple of seconds but please be aware that it may take some time before the board is synced.
 
-in `.github/workflows/deploy.yml` to
+---
 
-```yaml
-NUXT_APP_BASE_URL: /
-```
+Start your Kanban Journey now.
 
-## Embedding in the README
-
-The app itself cannot be embedded in a rendered README (GitHub doesn't render
-JavaScript there). A link/badge is the practical option:
-
-```markdown
-[📋 Open Kanban Board](https://<user>.github.io/<repo-name>/)
-```
-
-## Project structure
-
-```
-├── app.vue                    Root component
-├── pages/index.vue            Shows settings or board
-├── components/
-│   ├── SettingsPanel.vue      Owner/repo/token input
-│   ├── KanbanBoard.vue        Loads issues, orchestrates columns & modal
-│   ├── KanbanColumn.vue       A single column incl. drag & drop
-│   ├── IssueCard.vue          Individual card
-│   └── IssueModal.vue         View/edit/create issue
-├── composables/
-│   ├── useSettings.ts         Credentials management (localStorage)
-│   └── useGithub.ts           All GitHub API calls
-└── assets/scss/               Design tokens (colors, typography, spacing)
-```
-
-## Customizing
-
-- **More columns:** extend `STATUS_COLUMNS` in `composables/useGithub.ts`.
-- **Different label names:** adjust `labelName` in `STATUS_COLUMNS`.
-- **Open issues only:** default behavior. To also show closed issues,
-  adjust `state: 'open'` in `fetchIssues()` (`useGithub.ts`).
+[![Simply Kanban](https://img.shields.io/badge/Visit_Now-Simply_Kanban-f59e0b?style=for-the-badge)](https://gragongit.github.io/Simply-Kanban/)
