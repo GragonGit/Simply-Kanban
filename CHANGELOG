@@ -11,6 +11,7 @@ Changes in the repository not influencing the actual application e.g. Issue Temp
 - Removed the language cookie, the language is still taken from the browser
 - Added a privacy policy link next to the imprint
 - Old `/de/` links now lead to the board again
+- Fixed a wrong translation key for failed status updates
 
 The board no longer contacts Google and sets no cookies at all. The only other party involved is GitHub, which hosts the page and provides the API.
 

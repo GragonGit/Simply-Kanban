@@ -151,8 +151,8 @@ async function loadLabels() {
   labelsError.value = null
   try {
     availableLabels.value = await fetchLabels()
-  } catch (err: any) {
-    labelsError.value = err?.message ?? t('issueModal.loadingLabelsError')
+  } catch (err) {
+    labelsError.value = getErrorMessage(err, t('issueModal.loadingLabelsError'))
   } finally {
     labelsLoading.value = false
   }

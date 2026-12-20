@@ -68,9 +68,9 @@ async function handleSubmit() {
     await testConnection()
     status.value = 'idle'
     emit('connected')
-  } catch (err: any) {
+  } catch (err) {
     status.value = 'error'
-    errorMessage.value = err?.message || $t('settingsPanel.connectionError')
+    errorMessage.value = getErrorMessage(err, $t('settingsPanel.connectionError'))
   }
 }
 

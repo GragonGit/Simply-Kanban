@@ -67,8 +67,8 @@ async function load() {
       labelSetupDone.value = true
     }
     issues.value = await fetchIssues()
-  } catch (err: any) {
-    errorMessage.value = err?.message || $t('kanbanBoard.couldNotLoadIssues')
+  } catch (err) {
+    errorMessage.value = getErrorMessage(err, $t('kanbanBoard.couldNotLoadIssues'))
   } finally {
     loading.value = false
   }
@@ -97,9 +97,9 @@ async function handleMoved(issue: BoardIssue, newStatusKey: string) {
   issue.status = newStatusKey
   try {
     await updateIssueStatus(issue, newStatusKey)
-  } catch (err: any) {
+  } catch (err) {
     issue.status = previousStatus
-    errorMessage.value = err?.message || $t('kanbanBoard.couldUpdateStatus')
+    errorMessage.value = getErrorMessage(err, $t('kanbanBoard.couldNotUpdateStatus'))
   }
 }
 
@@ -120,8 +120,8 @@ async function handleSave(payload: { title: string; body: string; status: string
     }
     closeModal()
     await load()
-  } catch (err: any) {
-    errorMessage.value = err?.message || $t('kanbanBoard.savingFailed')
+  } catch (err) {
+    errorMessage.value = getErrorMessage(err, $t('kanbanBoard.savingFailed'))
   }
 }
 

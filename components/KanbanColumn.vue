@@ -42,20 +42,15 @@ const emit = defineEmits<{
   (e: 'add', statusKey: string): void
 }>()  
 
-// Lokale, mutierbare Kopie für vuedraggable (v-model). Die eigentliche
-// Quelle der Wahrheit bleiben die GitHub-Issues; diese Liste ist nur die
-// visuelle Repräsentation während des Drag-Vorgangs.
 const localIssues = computed({
   get: () => props.issues,
   set: () => {
-    /* vuedraggable mutiert hier zwischendurch – die eigentliche Umsortierung
-       wird über das @change-Event unten behandelt, nicht über den Setter. */
   }     
 })  
 
-function handleChange(evt: any) {
+function handleChange(evt: { added?: { element: BoardIssue } }) {
   if (evt.added) {
-    emit('moved', evt.added.element as BoardIssue, props.column.key)
+    emit('moved', evt.added.element, props.column.key)
   }  
 }  
 </script>
