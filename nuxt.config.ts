@@ -10,19 +10,20 @@ export default defineNuxtConfig({
       meta: [
         { name: 'description', content: 'A Kanban-Board for individual GitHub-Repositories.' }
       ],
+      // No font links: the fonts are self-hosted (assets/scss/_fonts.scss), so nothing goes to Google Fonts.
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: 'favicon.svg' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap'
-        }
+        { rel: 'icon', type: 'image/svg+xml', href: 'favicon.svg' }
       ]
     }
   },
 
   css: ['~/assets/scss/main.scss'],
+
+  // Until 1.1.0 the i18n module sent German browsers to /de/. Keep those bookmarks working.
+  routeRules: {
+    '/de': { redirect: '/' },
+    '/de/**': { redirect: '/' }
+  },
 
   typescript: {
     strict: true
@@ -33,6 +34,10 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n'
   ],
   i18n: {
+    // No cookies: the module's browser-language detection would store the locale in the
+    // `i18n_redirected` cookie. plugins/locale.client.ts picks the locale from the browser instead.
+    strategy: 'no_prefix',
+    detectBrowserLanguage: false,
     locales: [
       { code: 'en', name: 'English', language: 'en-US', file: 'en.json' },
       { code: 'de', name: 'German', language: 'de-DE', file: 'de.json' }

@@ -6,6 +6,14 @@ Welcome to the Changelog. The versioning works as follows:
 
 Changes in the repository not influencing the actual application e.g. Issue Templates or Workflows do not require a version change.
 
+## 1.1.1 - Privacy Improvements
+- Fonts are now self-hosted instead of loaded from Google Fonts
+- Removed the language cookie, the language is still taken from the browser
+- Added a privacy policy link next to the imprint
+- Old `/de/` links now lead to the board again
+
+The board no longer contacts Google and sets no cookies at all. The only other party involved is GitHub, which hosts the page and provides the API.
+
 ## 1.1.0 - Added Label Selection
 - Added label selection to issue modal
 - Reduced label size

@@ -1,6 +1,7 @@
 {
   "app": {
-    "imprint": "Imprint"
+    "imprint": "Imprint",
+    "privacy": "Privacy"
   },
   "issueCard": {
     "now": "now",

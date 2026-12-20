@@ -1,6 +1,7 @@
 {
   "app": {
-    "imprint": "Impressum"
+    "imprint": "Impressum",
+    "privacy": "Datenschutz"
   },
   "issueCard": {
     "now": "gerade eben",
