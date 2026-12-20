@@ -33,7 +33,9 @@ export interface BoardIssue {
   status: string
 }
 
-function toLabelObjects(raw: any[]): IssueLabel[] {
+type RawLabel = string | { name?: string; color?: string | null }
+
+function toLabelObjects(raw: RawLabel[] | undefined): IssueLabel[] {
   return (raw || []).map((l) =>
     typeof l === 'string' ? { name: l, color: '888888' } : { name: l.name || '', color: l.color || '888888' }
   )
@@ -45,6 +47,11 @@ function statusFromLabels(labels: IssueLabel[]): string {
 }
 
 export class GithubApiError extends Error { }
+
+// The message of a caught error, or `fallback` if it has none.
+export function getErrorMessage(err: unknown, fallback: string): string {
+  return err instanceof Error && err.message ? err.message : fallback
+}
 
 export function useGithub() {
   const { settings } = useSettings()
@@ -60,8 +67,8 @@ export function useGithub() {
   async function wrap<T>(fn: () => Promise<T>): Promise<T> {
     try {
       return await fn()
-    } catch (err: any) {
-      const status = err?.status
+    } catch (err) {
+      const status = typeof err === 'object' && err !== null && 'status' in err ? err.status : undefined
       if (status === 401) {
         throw new GithubApiError(t('useGitHub.pat401'))
       }
@@ -71,7 +78,7 @@ export function useGithub() {
       if (status === 404) {
         throw new GithubApiError(t('useGitHub.pat404'))
       }
-      throw new GithubApiError(err?.message || t('useGitHub.unknownError'))
+      throw new GithubApiError(getErrorMessage(err, t('useGitHub.unknownError')))
     }
   }
 
@@ -127,7 +134,7 @@ export function useGithub() {
       return raw
         .filter((issue) => !('pull_request' in issue && issue.pull_request))
         .map((issue) => {
-          const labels = toLabelObjects(issue.labels as any[])
+          const labels = toLabelObjects(issue.labels)
           return {
             id: issue.id,
             number: issue.number,
@@ -210,7 +217,7 @@ export function useGithub() {
         body,
         labels: labelNames
       })
-      const labels = toLabelObjects(data.labels as any[])
+      const labels = toLabelObjects(data.labels)
       return {
         id: data.id,
         number: data.number,
